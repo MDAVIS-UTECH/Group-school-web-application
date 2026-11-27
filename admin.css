@@ -1,0 +1,139 @@
+
+
+
+.navbar{
+display:flex;
+align-items:center;
+}
+
+body{
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#312e81
+);
+    color:white;
+    min-height:100vh;
+}
+
+
+
+nav ul{
+display:flex;
+list-style:none;
+gap:24px;
+}
+
+nav a{
+text-decoration: none;
+color:white;
+transition: .3s;
+}
+
+
+.logo{
+font-size:1.6rem;
+font-weight:bold;
+color: Green;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    color: black;
+    margin-top: 20px;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+input, select {
+    color: black; 
+    padding: 8px;
+}
+
+#studentForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+#studentForm input, 
+#studentForm select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    color: black; /* Keeps text readable */
+}
+
+#studentForm button {
+    padding: 10px 15px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Make the table look nice */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+th, td {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Shared integration additions */
+header { padding: 22px 5%; }
+header h1 { margin-bottom: 8px; }
+header a { color: #93c5fd; margin-left: 14px; }
+main { width: min(1100px, 92%); margin: 32px auto; }
+main section { margin-bottom: 28px; }
+.summary-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 14px; }
+.summary-stats .stat-card { background: rgba(255,255,255,.12); padding: 18px; border-radius: 10px; display:flex; flex-direction:column; gap:6px; }
+.module-nav { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:12px; }
+.module-nav a { margin:0; }
+button { cursor:pointer; }

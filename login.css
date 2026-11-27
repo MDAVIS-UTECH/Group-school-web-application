@@ -1,0 +1,238 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: #0f172a;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+    }
+
+    .logo {
+      color: #2563eb;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: #38bdf8;
+    }
+
+    /* LOGIN SECTION */
+    .login-section {
+      padding: 60px 8%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #0f172a;
+      font-size: 2rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 30px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+    }
+
+    .login-card,
+    .credentials-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-card h3,
+    .credentials-card h3 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .form-group input.invalid-field,
+    .form-group select.invalid-field {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .form-group input.valid-field,
+    .form-group select.valid-field {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .error-msg {
+      display: block;
+      color: #dc2626;
+      font-size: 0.85rem;
+      min-height: 1.1rem;
+      margin-top: 4px;
+    }
+
+    .auth-alert {
+      display: none;
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .auth-alert.error {
+      display: block;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #dc2626;
+    }
+
+    .auth-alert.success {
+      display: block;
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #16a34a;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 15px;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .demo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .demo-list li {
+      padding: 10px;
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+    }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Instructor workflow module for the School Portal demonstration.">
+  <title>Instructor Workspace | School Portal</title>
+  <link rel="stylesheet" href="../css/portal.css">
+  <script src="../js/portal-data.js" defer></script>
+  <script src="../js/auth-state.js" defer></script>
+  <script src="../js/instructor.js" defer></script>
+</head>
+<body data-required-role="teacher">
+  <!-- Assignment Section 3(B): Teacher Module Panel | Section 6: Student 4 role -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../login.html?role=teacher">
+        <span class="brand-mark">SP</span>
+        <span><strong>School Portal</strong><small>Academic workspace</small></span>
+      </a>
+      <span class="nav-label">Instructor menu</span>
+      <nav class="nav-links" aria-label="Instructor navigation">
+        <a class="active" href="../login.html?role=teacher">▦ Instructor Overview</a>
+        <a href="../login.html?role=admin">Administrator</a>
+        <a href="../login.html?role=finance">＄ Finance Overview</a>
+      </nav>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">Morant Bay High School / Instructor Module</div>
+        <div class="profile"><span class="avatar">IM</span><span><strong>Instructor Module</strong><small>Teacher Workspace</small></span><a href="../login.html" data-logout>Sign out</a></div>
+      </header>
+      <main class="content">
+        <section class="page-heading">
+          <div><h1>Instructor workspace</h1><p class="subheading">Route through assigned subjects and classes, enter assessment scores in batches, and generate student performance summaries.</p></div>
+          <button class="button secondary no-print" id="resetDemo" type="button">Reset Data</button>
+        </section>
+
+        <!-- Assignment Section 3(B)(1): Curriculum Filter Routing -->
+        <section class="stats-grid" aria-label="Instructor summary">
+          <article class="stat-card"><div class="stat-top">Available subjects</div><strong class="stat-value" id="subjectCount">0</strong><p class="stat-foot">Subjects in the shared data</p></article>
+          <article class="stat-card"><div class="stat-top">Active students</div><strong class="stat-value" id="studentCount">0</strong><p class="stat-foot">Across all registered classes</p></article>
+          <article class="stat-card"><div class="stat-top">Grade records</div><strong class="stat-value" id="gradeCount">0</strong><p class="stat-foot">Saved assessment results</p></article>
+          <article class="stat-card"><div class="stat-top">Class groups</div><strong class="stat-value" id="classCount">0</strong><p class="stat-foot">Available teaching groups</p></article>
+        </section>
+
+        <section class="panel" id="routing">
+          <div class="panel-heading"><div><h2>01 · Curriculum filter routing</h2><p>Select a subject first, then select an available class to load its student list.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label for="subjectFilter">Subject</label><select id="subjectFilter" required><option value="">Choose a subject</option></select></div>
+            <div class="field"><label for="classFilter">Class / group</label><select id="classFilter" required disabled><option value="">Choose a subject first</option></select></div>
+          </div>
+          <div class="notice" id="routingNotice" role="status" aria-live="polite">Choose a subject and class to view the matching students.</div>
+          <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Student name</th><th>Class</th><th>Current subject</th></tr></thead><tbody id="studentList"><tr><td colspan="4" class="empty-state">No class selected.</td></tr></tbody></table></div>
+        </section>
+
+        <!-- Assignment Section 3(B)(2): Grade Form Injections / batch score entry -->
+        <section class="panel" id="grade-entry">
+          <div class="panel-heading"><div><h2>02 · Batch grade entry</h2><p>Enter one assessment score for each student in the selected class.</p></div></div>
+          <form id="gradeForm">
+            <div class="form-grid">
+              <div class="field"><label for="assessmentName">Assessment name</label><input id="assessmentName" name="assessmentName" type="text" maxlength="60" placeholder="e.g. Term 2 Test" required></div>
+              <div class="field"><label for="maxScore">Maximum score</label><input id="maxScore" name="maxScore" type="number" min="1" max="1000" value="100" required></div>
+              <div class="field"><label for="assessmentDate">Assessment date</label><input id="assessmentDate" name="assessmentDate" type="date" required></div>
+            </div>
+            <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Student</th><th>Student ID</th><th>Score</th><th>Previous score</th></tr></thead><tbody id="gradeEntryRows"><tr><td colspan="4" class="empty-state">Select a subject and class above first.</td></tr></tbody></table></div>
+            <div class="form-actions"><button class="button teal" type="submit" id="saveGrades" disabled>Save class grades</button><button class="button secondary" type="button" id="clearGradeInputs">Clear scores</button></div>
+            <p class="footer-note">Scores are checked against the maximum score. Saving updates the shared grade array in localStorage.</p>
+          </form>
+        </section>
+
+        <!-- Assignment Section 3(B)(3): Report Card Generator Engine -->
+        <section class="panel" id="report-card">
+          <div class="panel-heading"><div><h2>03 · Report card generator</h2><p>Choose a student to calculate subject averages and an overall academic summary from saved grade records.</p></div></div>
+          <div class="toolbar">
+            <div class="field"><label for="reportStudent">Student</label><select id="reportStudent"><option value="">Choose a student</option></select></div>
+            <button class="button" type="button" id="generateReport">Generate report</button>
+            <button class="button secondary no-print" type="button" id="printReport">Print report</button>
+          </div>
+          <div id="reportOutput" aria-live="polite"><div class="empty-state">A report card will appear here after a student is selected.</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

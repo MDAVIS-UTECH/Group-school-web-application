@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Morant Bay High School</title>
+    <link rel="stylesheet" href="../css/admin.css"> 
+</head>
+<body data-required-role="admin">
+    <header>
+        <nav class="module-nav"><a href="../index.html">School Website</a><a href="../login.html?role=teacher">Instructor</a><a href="../login.html?role=finance">Finance</a></nav>
+        <h1>Morant Bay High School — Admin Portal</h1>
+        <p>Logged in as: <span id="adminName"></span></p>
+        <a href="../login.html" data-logout>Logout</a>
+    </header>
+
+    <main>
+        <section class="summary-stats" id="summaryStats"></section>
+
+        <section>
+            <h2>Register New Student</h2>
+            <form id="studentForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required minlength="3"
+                       pattern="^[a-zA-Z\s.'-]+$" title="Letters, spaces, apostrophes, periods, and hyphens only">
+
+                <label for="gradeLevel">Grade Level</label>
+                <select id="gradeLevel" required>
+                    <option value="">-- Select Grade --</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                </select>
+
+                <label for="semester">Semester</label>
+                <select id="semester" required>
+                    <option value="">-- Select Semester --</option>
+                    <option value="Semester 1">Semester 1</option>
+                    <option value="Semester 2">Semester 2</option>
+                </select>
+
+                <label for="enrollmentStatus">Enrollment Status</label>
+                <select id="enrollmentStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Graduated">Graduated</option>
+                </select>
+
+                <button type="submit">Register Student</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Student Registry</h2>
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Grade Level</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="../js/portal-data.js" defer></script>
+    <script src="../js/auth-state.js" defer></script>
+    <script src="../js/admin.js" defer></script>        
+</body>
+</html>

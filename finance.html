@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Financial accounting and reporting module for the School Portal demonstration.">
+  <title>Financial Ledger | School Portal</title>
+  <link rel="stylesheet" href="../css/portal.css">
+  <script src="../js/portal-data.js" defer></script>
+  <script src="../js/auth-state.js" defer></script>
+  <script src="../js/finance.js" defer></script>
+</head>
+<body data-required-role="finance">
+  <!-- Assignment Section 3(A): Financial Ledger | Section 6: Student 5 role -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../login.html?role=finance">
+        <span class="brand-mark">SP</span>
+        <span><strong>School Portal</strong><small>Finance Workspace</small></span>
+      </a>
+      <span class="nav-label">Finance menu</span>
+      <nav class="nav-links" aria-label="Finance navigation">
+        <a class="active" href="../login.html?role=finance">▦ Financial Overview</a>
+        <a href="../login.html?role=admin">Administrator</a>
+        <a href="../login.html?role=teacher">✎ Instructor Overview</a>
+      </nav>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">Morant Bay High School / Financial Accounting / Ledger</div>
+        <div class="profile"><span class="avatar">FA</span><span><strong>Finance Account</strong><small>Accounting Workspace</small></span><a href="../login.html" data-logout>Sign out</a></div>
+      </header>
+      <main class="content">
+        <section class="page-heading">
+          <div><h1>Financial ledger</h1><p class="subheading">Review tuition accounts, track payments, search student balances and prepare printable financial summaries.</p></div>
+          <button class="button secondary no-print" id="resetDemo" type="button">Reset Data</button>
+        </section>
+
+        <!-- Assignment Section 3(A): tuition amounts, transactions and account status -->
+        <section class="stats-grid" aria-label="Financial summary">
+          <article class="stat-card"><div class="stat-top">Total billed <span>＄</span></div><strong class="stat-value currency" id="totalBilled">$0</strong><p class="stat-foot">Tuition and other fees, less discounts</p></article>
+          <article class="stat-card"><div class="stat-top">Total collected <span>↗</span></div><strong class="stat-value currency" id="totalCollected">$0</strong><p class="stat-foot">Recorded demonstration payments</p></article>
+          <article class="stat-card"><div class="stat-top">Outstanding <span>!</span></div><strong class="stat-value currency" id="totalOutstanding">$0</strong><p class="stat-foot">Balances still unpaid</p></article>
+          <article class="stat-card"><div class="stat-top">Accounts paid <span>✓</span></div><strong class="stat-value" id="paidCount">0</strong><p class="stat-foot">Accounts with zero remaining balance</p></article>
+        </section>
+
+        <!-- Assignment Section 6: Student 5 owns tuition state ledger and search queries -->
+        <section class="panel" id="ledger">
+          <div class="panel-heading"><div><h2>01 · Tuition state ledger</h2><p>Each account displays the billed amount, payments received, balance and dynamic status.</p></div></div>
+          <div class="toolbar no-print">
+            <div class="field search"><label for="ledgerSearch">Search student / ID</label><input id="ledgerSearch" type="search" placeholder="Enter a student name or ID"></div>
+            <div class="field"><label for="statusFilter">Account status</label><select id="statusFilter"><option value="">All statuses</option><option value="Paid">Paid</option><option value="Pending">Pending</option><option value="Outstanding">Outstanding</option></select></div>
+            <div class="field"><label for="classFilter">Class</label><select id="classFilter"><option value="">All classes</option></select></div>
+            <button class="button secondary" type="button" id="clearFilters">Clear filters</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Tuition</th><th>Other fees</th><th>Discount</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody id="ledgerRows"><tr><td colspan="9" class="empty-state">Loading ledger...</td></tr></tbody></table></div>
+        </section>
+
+        <!-- Assignment Section 3(A): transaction tracking -->
+        <section class="panel" id="record-payment">
+          <div class="panel-heading"><div><h2>02 · Record a payment</h2></div><span class="badge neutral">Transaction entry</span></div>
+          <form id="paymentForm">
+            <div class="form-grid">
+              <div class="field"><label for="paymentStudent">Student account</label><select id="paymentStudent" required><option value="">Choose a student</option></select></div>
+              <div class="field"><label for="paymentAmount">Payment amount (JMD)</label><input id="paymentAmount" type="number" min="1" step="1" required placeholder="e.g. 10000"></div>
+              <div class="field"><label for="paymentMethod">Payment method</label><select id="paymentMethod" required><option value="">Choose a method</option><option>School office</option><option>Bank transfer</option><option>Online portal (demo)</option></select></div>
+              <div class="field"><label for="paymentDate">Payment date</label><input id="paymentDate" type="date" required></div>
+              <div class="field"><label for="paymentReference">Receipt / reference</label><input id="paymentReference" type="text" maxlength="30" placeholder="e.g. WAC-26-345-67890" required></div>
+              <div class="field"><label for="paymentNote">Note (optional)</label><input id="paymentNote" type="text" maxlength="80" placeholder="Term payment"></div>
+            </div>
+            <div class="form-actions"><button class="button teal" type="submit">Save payment record</button></div>
+          </form>
+        </section>
+
+        <!-- Assignment Section 6: Student 5 transaction records and search matrix -->
+        <section class="panel" id="transactions">
+          <div class="panel-heading"><div><h2>03 · Transaction history</h2><p>Search the saved payment records using student, reference, method or date.</p></div><span class="badge neutral">Search matrix</span></div>
+          <div class="toolbar no-print">
+            <div class="field search"><label for="transactionSearch">Search transactions</label><input id="transactionSearch" type="search" placeholder="Student, receipt, payment method..."></div>
+            <div class="field"><label for="transactionDate">Payment date</label><input id="transactionDate" type="date"></div>
+            <button class="button secondary" type="button" id="clearTransactionSearch">Clear search</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Receipt / ID</th><th>Student</th><th>Date</th><th>Method</th><th>Amount</th><th>Note</th></tr></thead><tbody id="transactionRows"><tr><td colspan="6" class="empty-state">No transactions yet.</td></tr></tbody></table></div>
+        </section>
+
+        <!-- Assignment Section 6: printable data output views across profile components -->
+        <section class="panel" id="reports">
+          <div class="panel-heading"><div><h2>04 · Financial reporting</h2><p>Generate a filtered summary and use the browser print command to save or print the report.</p></div><span class="badge neutral">Printable output</span></div>
+          <div class="toolbar no-print">
+            <div class="field"><label for="reportStatus">Report status</label><select id="reportStatus"><option value="">All accounts</option><option>Paid</option><option>Pending</option><option>Outstanding</option></select></div>
+            <button class="button" type="button" id="generateFinancialReport">Generate report</button>
+            <button class="button secondary" type="button" id="printFinancialReport">Print / Save PDF</button>
+          </div>
+          <div id="financialReport" aria-live="polite"><div class="empty-state">Choose a status or all accounts, then generate the report.</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
