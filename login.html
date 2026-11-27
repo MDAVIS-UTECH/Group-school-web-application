@@ -1,0 +1,132 @@
+<!--
+  Group Members (Full Name | ID# | Lab Day & Time):
+  1. Student 1: [Rennal Forrest] | [1807897] | [Thursday@6pm]
+  2. Student 2: [Dominic Cox] | [2405376] | [Thursday@6pm]
+  3. Student 3: [Carissa Williams] | [2501968] | [Thursday@6pm]
+  4. Student 4: [Michaelan Davis] | [2005026] | [Thursday@6pm]
+  5. Student 5: [Name] | [ID#] | [Day & Time]
+  School Chosen & Address: Morant Bay High School, Morant Bay, St. Thomas, Jamaica
+  Role: Student 2 - Authentication & State Database Manager
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login - Morant Bay High School</title>
+  <script src="js/portal-data.js" defer></script>
+  <script src="js/auth-state.js" defer></script>
+
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        Morant Bay High School
+      </div>
+
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="login.html" aria-current="page">Portal Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LOGIN SECTION -->
+  <main class="login-section">
+    <h2 class="section-title">Portal Login</h2>
+    <p class="section-subtitle">
+      Morant Bay High School &middot; Morant Bay P.O, St. Thomas, Jamaica
+    </p>
+
+    <div class="login-container">
+      <!-- Authentication Form -->
+      <section class="login-card" aria-labelledby="authHeading">
+        <h3 id="authHeading">Sign In to Your Workspace</h3>
+
+        <form id="portalLoginForm" novalidate>
+          <div class="form-group">
+            <label for="userRole">Role Credential Level</label>
+            <select id="userRole" name="userRole" required aria-describedby="roleError">
+              <option value="">-- Select Role --</option>
+              <option value="admin">System Administrator</option>
+              <option value="teacher">Teacher (Instructor Module)</option>
+              <option value="finance">Financial Accounting (Ledger Module)</option>
+            </select>
+            <span id="roleError" class="error-msg" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              name="loginUsername"
+              placeholder="Enter username"
+              required
+              aria-describedby="usernameError"
+            >
+            <span id="usernameError" class="error-msg" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              name="loginPassword"
+              placeholder="Enter password"
+              required
+              aria-describedby="passwordError"
+            >
+            <span id="passwordError" class="error-msg" role="alert"></span>
+          </div>
+
+          <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+          <button type="submit" id="loginBtn" class="btn-primary">
+            Enter Portal
+          </button>
+        </form>
+      </section>
+
+      <!-- Demo Credentials & Shared Database State Controls -->
+      <aside class="credentials-card" aria-label="Sample Login Accounts">
+        <h3>Sample Portal Credentials</h3>
+        <ul class="demo-list">
+          <li>
+            <strong>System Administrator:</strong><br>
+            Username: <code>admin01</code> &middot; Password: <code>Admin@2026</code>
+          </li>
+          <li>
+            <strong>Teacher (Mrs. Davis — IT):</strong><br>
+            Username: <code>teacher01</code> &middot; Password: <code>Teach@2026</code>
+          </li>
+          <li>
+            <strong>Financial Accounting:</strong><br>
+            Username: <code>finance01</code> &middot; Password: <code>Finance@2026</code>
+          </li>
+        </ul>
+
+        <button type="button" id="resetPortalStateBtn" class="btn-secondary">
+          Initialize / Reset Shared Portal Storage
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Morant Bay High School &middot; Morant Bay P.O, St. Thomas, Jamaica</p>
+  </footer>
+
+</body>
+</html>
