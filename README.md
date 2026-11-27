@@ -15,8 +15,6 @@ Accounts
 - Teacher — `teacher01` / `Teach@2026`
 - Finance — `finance01` / `Finance@2026`
 
-The read-only viewer option was removed because none of the supplied ZIP folders contained a viewer dashboard. Every link to the Administrator, Instructor, or Finance workspace now returns to the shared login page. The link preselects the requested role, and the user must enter the matching credentials again before the workspace opens.
-
 Shared files and records
 All CSS files are in `css/`. All JavaScript files are in `js/`
 
